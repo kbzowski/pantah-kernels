@@ -3,7 +3,7 @@ set -e
 set -o pipefail
 
 # Build configuration - modify these values as needed
-OS_PATCH_LEVEL="2026-09-05"
+OS_PATCH_LEVEL="2026-12-05"
 CONFIG="pantah-kernel"
 
 # This is called Android14 kernel bacause device was initially with Android14
@@ -60,7 +60,7 @@ grep -c "__maybe_unused" fs/susfs.c
 
 #cp /workspace/$CONFIG/common/fs/proc/base.c /workspace/output/
 #cp 50_add_susfs_in_gki-android14-6.1.patch /workspace/output/
-echo "Apply 50_add_susfs_in_gki-android14-6.1.patch for 6.1.162"
+echo "Apply 50_add_susfs_in_gki-android14-6.1.patch"
 #mv /workspace/patches/50.patch .
 #patch -p1 <50.patch
 
@@ -259,11 +259,14 @@ else
     fi
 fi
 
-FILENAME_PREFIX="BakaSU-$BAKASU_VERSION-SUSFS-$SUSFS_VERSION-Android14-${KERNEL_VERSION}-${SEC_PATCH}"
-
 # ----- Build fastboot-flashable boot.img by repacking stock factory boot.img -----
 # Override FACTORY_URL env var to use a different stock build.
-FACTORY_URL="${FACTORY_URL:-https://dl.google.com/dl/android/aosp/panther-cp4a.261105.040.a1-factory-fc8d5970.zip}"
+FACTORY_URL="${FACTORY_URL:-https://dl.google.com/dl/android/aosp/panther-cp4a.261205.008.b2-factory-1d28fc53.zip}"
+# Target ROM build, e.g. panther-cp4a.261205.008.b2-factory-....zip -> CP4A.261205.008.B2
+FACTORY_BUILD=$(basename "$FACTORY_URL" | sed -E 's/^[a-z]+-(.*)-factory-.*$/\1/' | tr '[:lower:]' '[:upper:]')
+
+FILENAME_PREFIX="BakaSU-$BAKASU_VERSION-SUSFS-$SUSFS_VERSION-Android14-${KERNEL_VERSION}-${SEC_PATCH}-${FACTORY_BUILD}"
+
 FACTORY_ZIP="/tmp/$(basename "$FACTORY_URL")"
 BOOT_WORKDIR="/tmp/bootrepack"
 MKBOOTIMG=$(find "/workspace/$CONFIG" -name "mkbootimg.py" -type f 2>/dev/null | head -1)

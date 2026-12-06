@@ -3,8 +3,8 @@
 > This repository demonstrates Android kernel compilation techniques for Google Pixel 7 (Pantah) devices using Docker containerization with BakaSU, SUSFS, and Baseband Guard.
 
 [![Android](https://img.shields.io/badge/Android-14-green)](https://developer.android.com/)
-[![Kernel](https://img.shields.io/badge/Kernel-6.1.176-blue)](https://www.kernel.org/)
-[![Security Patch](https://img.shields.io/badge/Patch-2026--09-orange)](https://source.android.com/security/bulletin)
+[![Kernel](https://img.shields.io/badge/Kernel-6.1.182-blue)](https://www.kernel.org/)
+[![Security Patch](https://img.shields.io/badge/Patch-2026--12-orange)](https://source.android.com/security/bulletin)
 [![License](https://img.shields.io/badge/license-WTFPL-red)](https://en.wikipedia.org/wiki/WTFPL)
 
 ## ✨ Features
@@ -35,8 +35,8 @@
 - Stable internet connection (for downloading kernel source)
 - Compatible devices:
   - Google Pixel 7 (Panther)
-- Compatible ROM: stock Android with the **July 2026** security patch. The kernel is built
-  from `common-android14-6.1-2026-09`; flashing it on an older or newer ROM may fail to boot
+- Compatible ROM: stock Android with the **December 2026** security patch (CP4A.261205.008.B2). The kernel is built
+  from `common-android14-6.1-2026-12`; flashing it on an older or newer ROM may fail to boot
   due to vendor module symbol/vermagic mismatch.
 
 ## 🏗️ Building the Kernel
