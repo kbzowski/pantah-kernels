@@ -2,7 +2,7 @@ name: Weekly build
 
 on:
   schedule:
-    - cron: "0 3 * * 0" # every Sunday 03:00 UTC
+    - cron: "17 3 * * 0" # every Sunday 03:17 UTC (off the hour: less schedule delay)
   workflow_dispatch:
     inputs:
       force:
@@ -38,7 +38,7 @@ jobs:
       - name: Keepalive
         run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/weekly-build.yml/enable"
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Free disk space
         run: |
